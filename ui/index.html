@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <title>学生管理系统</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h2>🎓 学生管理系统</h2>
+    <div class="who">
+      <span id="whoami" class="hidden"></span>
+      <button id="btn-logout" class="hidden">退出登录</button>
+    </div>
+  </div>
+
+  <!-- 登录面板（默认显示） -->
+  <section id="panel-login" class="panel active">
+    <div class="form">
+      <input id="login-id" placeholder="学号/工号（学生20001 / 老师30001 / 管理员90001）" />
+      <input id="login-pass" placeholder="密码（初始 123456）" type="password" />
+      <button id="btn-login">登录</button>
+    </div>
+    <p id="login-tip" class="muted">
+      示例账号：学生 <b>20001</b> / 老师 <b>30001</b> / 管理员 <b>90001</b>；初始密码 <b>123456</b>。
+      登录后可到「账号」面板修改密码。
+    </p>
+  </section>
+
+  <!-- 顶部 Tabs（登录后显示；按角色过滤 .student / .teacher / .admin） -->
+  <div id="tabs" class="tabs hidden">
+    <button class="tab student teacher admin active" data-target="panel-transcript">成绩单</button>
+    <button class="tab student teacher admin" data-target="panel-gpa">GPA</button>
+    <button class="tab student teacher admin" data-target="panel-schedule">课表</button>
+    <button class="tab student admin" data-target="panel-tuition">学费</button>
+    <button class="tab student admin" data-target="panel-enroll">选课/退课</button>
+    <button class="tab admin" data-target="panel-demo">Demo学生表</button>
+    <button class="tab student teacher admin" data-target="panel-account">账号</button>
+  </div>
+
+  <!-- === 面板们 === -->
+
+  <!-- 成绩单 -->
+  <section id="panel-transcript" class="panel">
+    <div class="form">
+      <input id="t_student" placeholder="学生ID（学生登录可空=本人）" />
+      <input id="t_limit" type="number" value="50" placeholder="limit" />
+      <input id="t_offset" type="number" value="0" placeholder="offset" />
+      <button id="btn-transcript">查询成绩单</button>
+    </div>
+    <table id="table-transcript">
+      <thead>
+        <tr>
+          <th>学生ID</th><th>姓名</th><th>院系</th><th>课程号</th><th>课程名</th>
+          <th>学分</th><th>分数</th><th>绩点</th><th>质量分</th><th>评分时间</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- GPA -->
+  <section id="panel-gpa" class="panel">
+    <div class="form">
+      <input id="g_student" placeholder="学生ID（学生登录可空=本人）" />
+      <input id="g_limit" type="number" value="50" placeholder="limit" />
+      <input id="g_offset" type="number" value="0" placeholder="offset" />
+      <button id="btn-gpa">查询 GPA</button>
+    </div>
+    <table id="table-gpa">
+      <thead>
+        <tr><th>学生ID</th><th>姓名</th><th>GPA</th><th>总学分</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- 课表 -->
+  <section id="panel-schedule" class="panel">
+    <div class="form">
+      <input id="s_student" placeholder="学生ID（学生登录可空=本人）" />
+      <input id="s_term" placeholder="学期（如 2025FALL，可空）" />
+      <input id="s_limit" type="number" value="50" placeholder="limit" />
+      <input id="s_offset" type="number" value="0" placeholder="offset" />
+      <button id="btn-schedule">查询课表</button>
+    </div>
+    <table id="table-schedule">
+      <thead>
+        <tr>
+          <th>学生ID</th><th>姓名</th><th>分班ID</th><th>课程号</th><th>课程名</th>
+          <th>学期</th><th>周几</th><th>开始</th><th>结束</th><th>教室</th><th>老师</th><th>状态</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- 学费 -->
+  <section id="panel-tuition" class="panel">
+    <div class="form">
+      <input id="b_student" placeholder="学生ID（学生登录可空=本人）" />
+      <button id="btn-bills">查询学费账单</button>
+    </div>
+    <table id="table-bills">
+      <thead>
+        <tr>
+          <th>账单ID</th><th>学生ID</th><th>学期</th><th>应缴</th><th>已付</th>
+          <th>奖学金</th><th>余额</th><th>生成时间</th>
+          <th style="width:220px">操作</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- 选课/退课 -->
+  <section id="panel-enroll" class="panel">
+    <div class="form">
+      <input id="e_student" placeholder="学生ID（学生登录可空=本人；管理员可指定）" />
+      <input id="e_section" placeholder="分班ID（必填）" />
+      <button id="btn-enroll">选课</button>
+      <button id="btn-drop">退课</button>
+      <input id="e_conc" type="number" value="50" style="width:100px" title="并发数" />
+      <button id="btn-enroll-bench">并发选课</button>
+      <button id="btn-drop-bench">并发退课</button>
+    </div>
+    <pre id="enroll-result" class="log"></pre>
+  </section>
+
+  <!-- Demo 学生表（含管理员删除学生） -->
+  <section id="panel-demo" class="panel">
+    <!-- 管理员操作区：删除学生（级联到 users） -->
+    <div class="form">
+      <input id="ds-stu" placeholder="学生ID（仅管理员可删除）" />
+      <button id="btn-delete-student" title="会同时删除 users 中对应账号">删除学生（级联）</button>
+      <span class="muted">仅管理员可用；后端强鉴权。</span>
+    </div>
+
+    <div class="form">
+      <input id="name" placeholder="姓名" />
+      <input id="dept" placeholder="院系" />
+      <input id="score" placeholder="成绩" type="number" />
+      <button id="add">添加学生</button>
+      <button id="refresh-demo">刷新</button>
+    </div>
+    <table id="students">
+      <thead>
+        <tr><th>ID</th><th>姓名</th><th>院系</th><th>成绩</th><th>操作</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- 账号（修改密码） -->
+  <section id="panel-account" class="panel">
+    <div class="form">
+      <input id="oldpwd" type="password" placeholder="当前密码" />
+      <input id="newpwd" type="password" placeholder="新密码（≥6位）" />
+      <button id="btn-change-pwd">修改密码</button>
+    </div>
+    <p class="muted">提示：初始密码为 123456。请尽快修改为你的专属密码。</p>
+  </section>
+
+  <!-- Wails 必需脚本 -->
+  <script src="./wailsjs/runtime/runtime.js"></script>
+  <script src="./wailsjs/go/backend/Service.js" type="module"></script>
+  <script src="./main.js" type="module"></script>
+  <script>
+    // 兼容 main.js 里使用的旧ID（#ds_student）
+    document.addEventListener('DOMContentLoaded', () => {
+      const alias = document.getElementById('ds-stu');
+      if (alias && !document.getElementById('ds_student')) {
+        alias.id = 'ds_student';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "student-admin",
+  "version": "0.0.1",
+  "description": "Student Admin (Wails + pure HTML/JS, no Node)",
+  "author": {
+    "name": "me"
+  },
+  "outputfilename": "student-admin",
+  "wailsjsdir": "ui/wailsjs",
+  "build": {
+    "assetsdir": "ui",
+    "ldflags": "",
+    "tags": ""
+  },
+  "frontend": {
+    "dir": "ui",
+    "install": "",
+    "build": "",
+    "devServerURL": ""
+  },
+  "platforms": {
+    "windows": {
+      "webview2": {
+        "distributor": "microsoft",
+        "channel": "stable"
+      }
+    }
+  }
+}

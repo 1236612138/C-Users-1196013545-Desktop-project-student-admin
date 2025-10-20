@@ -1,0 +1,129 @@
+/* ===== 全局 ===== */
+body {
+  font-family: "Microsoft YaHei", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  margin: 20px;
+  background: #f5f6fa;
+  color: #1f2d3d;
+}
+h2 { text-align: center; }
+.hidden { display: none !important; }
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.who { font-size: 14px; color: #666; display: flex; gap: 8px; align-items: center; }
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 16px;
+  flex-wrap: wrap;
+}
+.tab {
+  background: #e9eef6;
+  color: #1f2d3d !important;     /* 强制深色文字，避免系统主题影响 */
+  border: 1px solid #c8d6e5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.tab:hover { background: #dbe7f3; border-color: #b6c6d8; }
+.tab.active {
+  background: #0078d7;
+  color: #fff !important;
+  border-color: #0078d7;
+}
+
+/* ===== Panels ===== */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* 表单 */
+.form {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; color: #666; }
+
+/* 输入框 */
+input,
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+  padding: 6px;
+  border: 1px solid #c8d6e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2d3d;
+}
+.pay-amt { width: 90px; }
+
+/* 按钮：默认与行动按钮两套（id 以 btn- 开头的是行动按钮） */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e9eef6;      /* 浅蓝灰底 */
+  color: #1f2d3d;           /* 深字 */
+  border: 1px solid #c8d6e5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+button:hover { background: #dbe7f3; border-color: #b6c6d8; }
+
+button[id^="btn-"] {
+  background: #0078d7;
+  color: #fff;
+  border-color: #0078d7;
+}
+button[id^="btn-"]:hover { background: #005fa3; }
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #e3e3e3;
+  text-align: left;
+  font-size: 14px;
+}
+thead th { background: #f0f3f7; }
+
+/* 日志窗口（与页面内联说明一致：深底绿字） */
+.log {
+  background: #0b0b0b;
+  color: #0f0;
+  padding: 10px;
+  border-radius: 8px;
+  min-height: 40px;
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* 说明文本与状态色 */
+.note { color: #666; font-size: 13px; }
+.ok { color: #0a7f2e; }
+.danger { color: #b00020; }
+
+/* 响应式（小屏表格滚动） */
+@media (max-width: 768px) {
+  .tabs { gap: 6px; }
+  .form { gap: 8px; }
+  .table-wrap { overflow-x: auto; }
+}
